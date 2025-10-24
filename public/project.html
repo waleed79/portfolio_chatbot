@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Project | Waleed Arshad</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: { "primary": "#0da6f2", "background-light": "#f5f7f8", "background-dark": "#101c22" },
+        fontFamily: { "display": ["Space Grotesk", "sans-serif"] },
+        borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }
+      }
+    }
+  }
+</script>
+<style> body{min-height:max(884px,100dvh);} </style>
+</head>
+<body class="bg-background-dark text-gray-200 font-display">
+
+<!-- Shared Header -->
+<header class="sticky top-0 z-30 border-b border-white/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <a href="/index.html" class="text-base font-bold text-primary">Waleed Arshad</a>
+    <div class="flex gap-5 text-sm">
+      <a data-nav href="/index.html" class="navlink">Home</a>
+      <a data-nav href="/about.html" class="navlink">About</a>
+      <a data-nav href="/projects.html" class="navlink">Projects</a>
+      <a data-nav href="/tech.html" class="navlink">Tech</a>
+      <a data-nav href="/contact.html" class="navlink">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="mx-auto max-w-5xl px-4 py-10">
+  <a href="/projects.html" class="text-sm text-primary hover:underline">&larr; Back to Projects</a>
+
+  <div id="project" class="mt-5">
+    <!-- Filled by JS -->
+  </div>
+</main>
+
+<script type="module">
+  // highlight nav
+  document.addEventListener('DOMContentLoaded', () => {
+    const path = location.pathname.replace(/\/+$/, '');
+    document.querySelectorAll('.navlink').forEach(a => {
+      if (a.getAttribute('href') === path || (path === '' && a.getAttribute('href') === '/index.html')) {
+        a.classList.add('text-primary', 'font-semibold');
+      } else {
+        a.classList.add('text-gray-600','dark:text-gray-300','hover:text-primary','dark:hover:text-primary');
+      }
+    });
+  });
+
+  const params = new URLSearchParams(location.search);
+  const slug = params.get('slug');
+
+  async function renderProject() {
+    const mount = document.getElementById('project');
+
+    try {
+      const res = await fetch('/data/projects.json');
+      const all = await res.json();
+      const p = all.find(x => x.slug === slug);
+
+      if (!p) {
+        mount.innerHTML = '<p class="text-red-400">Project not found.</p>';
+        return;
+      }
+
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-5">
+          <div class="md:col-span-3">
+            <h1 class="text-3xl font-bold">${p.title}</h1>
+            <p class="mt-1 text-sm text-gray-400">${p.dates}</p>
+
+            <div class="mt-6">
+              <h2 class="text-lg font-semibold text-primary mb-2">Overview</h2>
+              <p class="text-gray-300">${p.summary}</p>
+            </div>
+
+            <div class="mt-6">
+              <h2 class="text-lg font-semibold text-primary mb-2">Key Work</h2>
+              <ul class="list-disc pl-5 space-y-2">
+                ${p.bullets.map(b => `<li>${b}</li>`).join("")}
+              </ul>
+            </div>
+
+            ${(p.tech && p.tech.length) ? `
+            <div class="mt-6">
+              <h2 class="text-lg font-semibold text-primary mb-2">Tech</h2>
+              <div class="flex flex-wrap gap-2">
+                ${p.tech.map(t => `<span class="rounded-full bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-400">${t}</span>`).join("")}
+              </div>
+            </div>` : ``}
+
+            <div class="mt-8 flex gap-3">
+              <a href="${p.github}" target="_blank"
+                 class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90">
+                <span class="material-symbols-outlined text-[18px]">code_blocks</span>
+                View on GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-2">
+            <div class="rounded-xl overflow-hidden ring-1 ring-white/10 bg-white/5">
+              <div class="aspect-[4/3] bg-cover bg-center" style="background-image:url('${p.image}')"></div>
+            </div>
+
+            <!-- Optional: small data block -->
+            <div class="mt-4 rounded-xl ring-1 ring-white/10 bg-white/5 p-4">
+              <h3 class="font-semibold text-primary mb-2 text-sm">At a glance</h3>
+              <ul class="text-sm text-gray-300 space-y-1">
+                <li><strong>Timeline:</strong> ${p.dates}</li>
+                ${p.tech && p.tech.length ? `<li><strong>Stack:</strong> ${p.tech.join(", ")}</li>` : ""}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    } catch (e) {
+      console.error(e);
+      mount.innerHTML = '<p class="text-red-400">Failed to load project.</p>';
+    }
+  }
+
+  renderProject();
+</script>
+
+<footer class="mt-auto flex flex-col items-center gap-6 px-5 py-10 text-center">
+<div class="flex justify-center gap-6">
+<a class="text-gray-500 transition-colors hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24"><path clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12.013c0 4.418 2.865 8.167 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12.013C22 6.477 17.523 2 12 2z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="text-gray-500 transition-colors hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+<a class="text-gray-500 transition-colors hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-500">© 2025 Waleed Arshad. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waleed | Computer Science Student</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0da6f2",
+            "background-light": "#f5f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: { display: ["Space Grotesk", "sans-serif"] },
+          borderRadius: {
+            DEFAULT: "0.5rem",
+            lg: "1rem",
+            xl: "1.5rem",
+            full: "9999px"
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    @keyframes dice-roll {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.3); }
+    50% { transform: rotate(180deg) scale(0.9); }
+    75% { transform: rotate(270deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+    }
+    .rolling {
+        animation: dice-roll 0.8s ease-in-out;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <a href="/index.html" class="text-base font-bold text-primary">Waleed Arshad</a>
+      <div class="flex gap-5 text-sm">
+        <a data-nav href="/index.html" class="navlink">Home</a>
+        <a data-nav href="/about.html" class="navlink">About</a>
+        <a data-nav href="/projects.html" class="navlink">Projects</a>
+        <a data-nav href="/tech.html" class="navlink">Tech</a>
+        <a data-nav href="/contact.html" class="navlink">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main: grows to fill, making footer stick to bottom when content is short -->
+  <main class="relative flex w-full flex-col flex-1">
+    <!-- Hero fills remaining space (NOT min-h-screen) -->
+    <section class="relative flex-1 w-full">
+      <div class="absolute inset-0 bg-cover bg-center"
+           style='background-image: linear-gradient(rgba(16,28,34,0.6) 0%, rgba(16,28,34,1) 100%),
+           url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1z-ojpLQkYNejcS-pjM05CaaLdrQGeyh27x0_3CcCLv_4tcRmCaKjCw1InJ03lQyf-3T0kwbe0F23_riogPNaQfLxc53FMQ8H3oF6ExGDR1saggC7-a0sxWE1w_Zd_hhU6kUPoURpW9dK_YIRJEcU4O9ZLH9e2sTHu5RjBFxBJsIl1FHY8SkA8u1WngTYYKVjPuubL1X90kRP1UjvFkLbubllhfOJ1ew6HjlH5wYyY2dCmu7eW5KGobXQkxDx_DkWG32yeu3ENiYz");'>
+      </div>
+
+      <div class="relative z-10 flex h-full flex-col items-center justify-center p-4 text-center">
+        <!-- Headshot -->
+        <img src="./headshot.jpg" 
+             alt="Waleed Arshad Headshot" 
+             class="h-72 w-72 rounded-full object-cover ring-2 ring-primary/50 shadow-lg shadow-primary/30 transition-transform hover:scale-105 duration-300" />
+
+        <!-- Name and Title -->
+        <h1 class="mt-6 text-4xl font-black leading-tight tracking-tighter text-white @[480px]:text-6xl">Waleed Arshad</h1>
+        <h2 class="text-base font-normal leading-normal text-white/80 @[480px]:text-lg">Computer Scientist</h2>
+
+        <!-- CTA -->
+        <a href="/about.html"
+           class="mt-6 flex min-w-[84px] max-w-[480px] items-center justify-center rounded-lg h-16 px-8 @[480px]:h-12 @[480px]:px-5 bg-primary text-white text-sm md:text-lg font-bold leading-normal tracking-wide transition-transform hover:scale-105 @[480px]:text-base">
+          <span class="truncate">Explore my AI-Chatbot</span>
+        </a>
+
+        <!-- Random Fact box -->
+        <div class="mt-10 w-full max-w-md flex flex-col items-center">
+        <div class="w-full flex items-center gap-2 bg-white/10 backdrop-blur-md rounded-lg p-3 border border-white/10">
+            <span id="diceIcon" class="material-symbols-outlined text-white/70 text-2xl transition-transform duration-300">casino</span>
+            <p id="factText" class="flex-1 text-left text-white/90 text-sm">Click Surprise me to see a random fact about me.</p>
+            <button id="factBtn"
+                    type="button"
+                    class="rounded-lg bg-primary px-4 py-2 text-white text-sm font-semibold hover:bg-primary/80 transition">
+            Surprise me
+            </button>
+        </div>
+        </div>
+
+
+          <div class="mt-2 flex gap-2">
+            <button id="anotherBtn"
+                    type="button"
+                    class="rounded-lg bg-white/10 px-3 py-1.5 text-white/90 text-xs hover:bg-white/20 transition">
+              Another
+            </button>
+            <button id="copyBtn"
+                    type="button"
+                    class="rounded-lg bg-white/10 px-3 py-1.5 text-white/90 text-xs hover:bg-white/20 transition">
+              Copy
+            </button>
+          </div>
+          <p id="factToast" class="mt-3 text-white/80 text-xs text-center hidden"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: transparent, not fixed; mt-auto keeps it at bottom when page is short -->
+  <footer class="mt-auto px-5 py-10 text-center">
+    <div class="flex justify-center gap-6">
+      <a class="text-gray-500 transition-colors hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+        <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+          <path clip-rule="evenodd" fill-rule="evenodd"
+            d="M12 2C6.477 2 2 6.477 2 12.013c0 4.418 2.865 8.167 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12.013C22 6.477 17.523 2 12 2z"></path>
+        </svg>
+      </a>
+      <a class="text-gray-500 transition-colors hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+        <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+        </svg>
+      </a>
+      <a class="text-gray-500 transition-colors hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+        <span class="material-symbols-outlined">alternate_email</span>
+      </a>
+    </div>
+    <p class="mt-4 text-xs text-gray-500 dark:text-gray-500">&copy; 2025 Waleed Arshad. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Nav highlight
+    document.addEventListener('DOMContentLoaded', () => {
+      const path = location.pathname.replace(/\/+$/, '');
+      document.querySelectorAll('.navlink').forEach(a => {
+        if (a.getAttribute('href') === path || (path === '' && a.getAttribute('href') === '/index.html')) {
+          a.classList.add('text-primary', 'font-semibold');
+        } else {
+          a.classList.add('text-gray-600','dark:text-gray-300','hover:text-primary','dark:hover:text-primary');
+        }
+      });
+    });
+
+    // Facts
+    const FACTS = [
+      "I containerized MySQL on GCP for the Chinook dataset and automated query monitoring with Cloud Logging.",
+      "I built a price-prediction pipeline for heavy equipment auctions—Neural Nets beat baselines on RMSLE.",
+      "I led ‘Project Taawun’, a welfare web portal—UX in Figma, responsive frontend in React.",
+      "I analyzed 10k+ restaurant rows and used Gradient Boosting to predict delivery times.",
+      "I studied Lahore’s air quality in MATLAB using data from authoritative sources (e.g., US Embassy).",
+      "I built a full-stack Library Management System (React + Node.js + SQL).",
+      "I engineered a C++ Flight Reservation System featuring file I/O and booking management.",
+      "I’ve been a TA for C++ labs—designed and graded programming exercises.",
+      "I fine-tuned multilingual models for low-resource languages (incl. Shahmukhi Punjabi) with a custom corpus.",
+      "My favorite tools lately: Python, React, SQL, and a sprinkle of RAG for search over personal docs."
+    ];
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getOrder() {
+      const stored = localStorage.getItem("fact_order");
+      if (stored) return JSON.parse(stored);
+      const order = shuffle([...Array(FACTS.length).keys()]);
+      localStorage.setItem("fact_order", JSON.stringify(order));
+      localStorage.setItem("fact_idx", "0");
+      return order;
+    }
+
+    function nextIndex() {
+      const order = getOrder();
+      let idx = parseInt(localStorage.getItem("fact_idx") || "0", 10);
+      const current = order[idx];
+      idx = (idx + 1) % order.length;
+      if (idx === 0) {
+        const newOrder = shuffle(order);
+        localStorage.setItem("fact_order", JSON.stringify(newOrder));
+      }
+      localStorage.setItem("fact_idx", String(idx));
+      return current;
+    }
+
+    const factEl = document.getElementById("factText");
+    const toastEl = document.getElementById("factToast");
+    const btnMain = document.getElementById("factBtn");
+    const btnNext = document.getElementById("anotherBtn");
+    const btnCopy = document.getElementById("copyBtn");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      setTimeout(() => toastEl.classList.add("hidden"), 1600);
+    }
+
+    function showRandomFact() {
+      const i = nextIndex();
+      factEl.textContent = FACTS[i];
+    }
+
+    btnMain.addEventListener("click", showRandomFact);
+    btnNext.addEventListener("click", showRandomFact);
+    btnCopy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(factEl.textContent.trim());
+        showToast("Copied!");
+      } catch {
+        showToast("Copy failed.");
+      }
+    });
+  </script>
+
+  <script>
+  const dice = document.getElementById("diceIcon");
+  const factBtn = document.getElementById("factBtn");
+  const factText = document.getElementById("factText");
+
+//   const facts = [
+//     "I built my first website when I was 14.",
+//     "I love integrating AI with creative design.",
+//     "Python and coffee power 90% of my ideas.",
+//     "I once trained an AI to generate bad jokes… and it succeeded.",
+//     "I can type 120 WPM when debugging.",
+//     "My favorite color is #0da6f2 — cyber blue."
+//   ];
+
+  factBtn.addEventListener("click", () => {
+    // Start dice roll animation
+    dice.classList.add("rolling");
+
+    // After animation ends, remove class and show a random fact
+    setTimeout(() => {
+      dice.classList.remove("rolling");
+      const randomFact = facts[Math.floor(Math.random() * facts.length)];
+      factText.textContent = randomFact;
+    }, 800);
+  });
+</script>
+
+</body>
+</html>

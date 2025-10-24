@@ -1,0 +1,96 @@
+[
+  {
+    "slug": "cloud-sql-chinook",
+    "title": "Cloud-Based SQL Analytics for Chinook Database",
+    "dates": "Jan 2025 – May 2025",
+    "summary": "Dockerized MySQL on GCP, optimized SQL for trend analysis, and automated query monitoring with GCP logging.",
+    "bullets": [
+      "Deployed a Docker image of MySQL on Google Cloud Platform (GCP) to create a containerized database environment, enabling efficient resource allocation.",
+      "Optimized SQL queries for trend analysis, improving data retrieval efficiency.",
+      "Leveraged cloud-based tools like GCP Logging to automate query performance monitoring and enhance real-time data analysis for decision-making."
+    ],
+    "tech": ["MySQL", "Docker", "GCP", "SQL"],
+    "github": "https://github.com/waleed79/",
+    "image": "/images/projects/chinook.png"
+  },
+  {
+    "slug": "blue-book-bulldozers",
+    "title": "Blue Book for Bulldozers: Predictive Analytics in Heavy Equipment Auctions",
+    "dates": "Jan 2024 – May 2024",
+    "summary": "Price prediction for auctions using NN, RF, SVM; best RMSLE after robust preprocessing.",
+    "bullets": [
+      "Analyzed dataset of 53 features across auction records; developed models to estimate sale prices in competitive bidding.",
+      "Benchmarked Neural Networks, Random Forests, and SVM; optimized for RMSLE.",
+      "Improved pipeline with imputation, anomaly detection, scaling, and one-hot encoding; NN outperformed baselines."
+    ],
+    "tech": ["Python", "scikit-learn", "Neural Nets", "SVM", "Random Forest"],
+    "github": "https://github.com/waleed79/",
+    "image": "/images/projects/bulldozer.jpg"
+  },
+  {
+    "slug": "taawun-se",
+    "title": "Project Taawun – Software Engineering",
+    "dates": "Jan 2023 – May 2023",
+    "summary": "Welfare portal improving NGO fund distribution; UX sessions; responsive React frontend.",
+    "bullets": [
+      "Spearheaded a welfare web portal to optimize NGO fund distribution via strategic planning and donor engagement.",
+      "Facilitated UX enhancement sessions; produced a user-friendly UI in Figma.",
+      "Implemented responsive frontend in React and led comprehensive frontend testing."
+    ],
+    "tech": ["React", "Figma", "Testing"],
+    "github": "https://github.com/waleed79/",
+    "image": "/images/projects/taawun.png"
+  },
+  {
+    "slug": "restaurant-eda-ml",
+    "title": "Data Analysis for a Restaurant Chain",
+    "dates": "Jan 2023 – May 2023",
+    "summary": "EDA + Gradient Boosting to predict delivery time; 10k+ rows cleaned and modeled.",
+    "bullets": [
+      "Built a statistical & predictive pipeline in Python (Pandas, NumPy, Matplotlib) to process two months of data and surface insights.",
+      "Identified patterns in meal preferences and peak times; trained a Gradient Boosting Regressor to predict delivery time."
+    ],
+    "tech": ["Python", "Pandas", "NumPy", "Matplotlib", "Gradient Boosting"],
+    "github": "https://github.com/waleed79/",
+    "image": "/images/projects/restaurant.png"
+  },
+  {
+    "slug": "lahore-air-quality",
+    "title": "Finding the Blue Skies: Analyzing Lahore’s Air Quality — EE Lab",
+    "dates": "Jan 2022 – May 2022",
+    "summary": "MATLAB analysis of AQ data (e.g., US Embassy) to inform strategies.",
+    "bullets": [
+      "Analyzed Lahore’s air quality using data from authoritative sources (e.g., US Embassy).",
+      "Used MATLAB to generate actionable insights for environmental strategies."
+    ],
+    "tech": ["MATLAB", "Data Analysis"],
+    "github": "https://github.com/waleed79/",
+    "image": "/images/projects/air.png"
+  },
+  {
+    "slug": "library-mgmt-db",
+    "title": "Library Management System — Databases",
+    "dates": "Sep 2022 – Dec 2022",
+    "summary": "Full-stack library system (React + Node) with SQL backend.",
+    "bullets": [
+      "Built both frontend and backend of a library management system using React and Node.js.",
+      "Designed SQL schema and queries for fast retrieval and reliable storage."
+    ],
+    "tech": ["React", "Node.js", "SQL"],
+    "github": "https://github.com/waleed79/",
+    "image": "/images/projects/library.jpg"
+  },
+  {
+    "slug": "flight-reservation-cpp",
+    "title": "Flight Reservation System — Computational Problem Solving",
+    "dates": "Sep 2020 – Dec 2020",
+    "summary": "C++ app with file I/O for reservations, schedule checks, and booking management.",
+    "bullets": [
+      "Engineered a Flight Reservation System in C++ using file I/O.",
+      "Added features for reservations, schedule verification, and booking adjustments."
+    ],
+    "tech": ["C++", "File I/O"],
+    "github": "https://github.com/waleed79/",
+    "image": "/images/projects/flight.png"
+  }
+]

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Stack - Personal Portfolio</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0da6f2",
+            "background-light": "#f5f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: { display: ["Space Grotesk", "sans-serif"] },
+          borderRadius: { DEFAULT:"0.5rem", lg:"1rem", xl:"1.5rem", full:"9999px" },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48;
+    }
+    body { min-height: max(884px, 100dvh); }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200 antialiased">
+  <!-- Top Header (moved inside body) -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <a href="/index.html" class="text-base font-bold text-primary">Waleed Arshad</a>
+      <div class="flex gap-5 text-sm">
+        <a data-nav href="/index.html"    class="navlink">Home</a>
+        <a data-nav href="/about.html"    class="navlink">About</a>
+        <a data-nav href="/projects.html" class="navlink">Projects</a>
+        <a data-nav href="/tech.html"     class="navlink">Tech</a>
+        <a data-nav href="/contact.html"  class="navlink">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden p-4">
+    <main class="w-full max-w-5xl mx-auto py-16 sm:py-24">
+      <!-- Headline -->
+      <h1 class="text-4xl font-bold tracking-tight text-center sm:text-5xl lg:text-6xl mb-16">
+        My <span class="text-primary">Technical Toolkit</span>
+      </h1>
+
+      <!-- Languages -->
+      <h2 class="text-2xl font-bold leading-tight tracking-tight text-primary px-1 pb-3 pt-5 mb-4">Languages</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">code</span>
+          <h3 class="text-base font-semibold text-center">Python</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">javascript</span>
+          <h3 class="text-base font-semibold text-center">JavaScript</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">coffee</span>
+          <h3 class="text-base font-semibold text-center">Java</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">data_object</span>
+          <h3 class="text-base font-semibold text-center">C++</h3>
+        </div>
+      </div>
+
+      <!-- Frameworks & Libraries -->
+      <h2 class="text-2xl font-bold leading-tight tracking-tight text-primary px-1 pb-3 pt-12 mb-4">Frameworks &amp; Libraries</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">javascript</span>
+          <h3 class="text-base font-semibold text-center">React</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">dns</span>
+          <h3 class="text-base font-semibold text-center">Node.js</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">dynamic_form</span>
+          <h3 class="text-base font-semibold text-center">Django</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">neurology</span>
+          <h3 class="text-base font-semibold text-center">TensorFlow</h3>
+        </div>
+      </div>
+
+      <!-- Databases & Cloud -->
+      <h2 class="text-2xl font-bold leading-tight tracking-tight text-primary px-1 pb-3 pt-12 mb-4">Databases &amp; Cloud</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">database</span>
+          <h3 class="text-base font-semibold text-center">PostgreSQL</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">storage</span>
+          <h3 class="text-base font-semibold text-center">MongoDB</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">cloud</span>
+          <h3 class="text-base font-semibold text-center">GCP</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">deployed_code</span>
+          <h3 class="text-base font-semibold text-center">Docker</h3>
+        </div>
+      </div>
+
+      <!-- Developer Tools -->
+      <h2 class="text-2xl font-bold leading-tight tracking-tight text-primary px-1 pb-3 pt-12 mb-4">Developer Tools</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">hub</span>
+          <h3 class="text-base font-semibold text-center">Git</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">palette</span>
+          <h3 class="text-base font-semibold text-center">Figma</h3>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-lg hover:border-primary/50">
+          <span class="material-symbols-outlined text-4xl text-primary">terminal</span>
+          <h3 class="text-base font-semibold text-center">VS Code</h3>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="mt-auto flex flex-col items-center gap-6 px-5 py-10 text-center">
+    <div class="flex justify-center gap-6">
+      <a class="text-gray-500 transition-colors hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+        <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12.013c0 4.418 2.865 8.167 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12.013C22 6.477 17.523 2 12 2z"></path></svg>
+      </a>
+      <a class="text-gray-500 transition-colors hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+        <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+      </a>
+      <a class="text-gray-500 transition-colors hover:text-primary dark:text-gray-400 dark:hover:text-primary" href="#">
+        <span class="material-symbols-outlined">alternate_email</span>
+      </a>
+    </div>
+    <p class="text-xs text-gray-500 dark:text-gray-500">&copy; 2025 Waleed Arshad. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Highlight the current page
+    document.addEventListener('DOMContentLoaded', () => {
+      const path = location.pathname.replace(/\/+$/, '');
+      document.querySelectorAll('.navlink').forEach(a => {
+        if (a.getAttribute('href') === path || (path === '' && a.getAttribute('href') === '/index.html')) {
+          a.classList.add('text-primary', 'font-semibold');
+        } else {
+          a.classList.add('text-gray-600','dark:text-gray-300','hover:text-primary','dark:hover:text-primary');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
